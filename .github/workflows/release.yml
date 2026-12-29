@@ -1,0 +1,35 @@
+name: Build & Release Godot Android APK
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.8
+    env:
+      EXPORT_NAME: tdm_game
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup export directory
+        run: mkdir -p build/android
+
+      - name: Export Android APK
+        run: |
+          godot --headless --export-debug "Android" "build/android/${EXPORT_NAME}.apk"
+
+      - name: Create GitHub Release & Upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/android/${EXPORT_NAME}.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
