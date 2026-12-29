@@ -19,6 +19,40 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Fix Godot export template path for GitHub Actions
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          if [ -d "/root/.local/share/godot/export_templates" ] && [ "$HOME" != "/root" ]; then
+            cp -r /root/.local/share/godot/export_templates/* "$HOME/.local/share/godot/export_templates/"
+          fi
+          ls -la "$HOME/.local/share/godot/export_templates/"
+
+      - name: Setup Android SDK build-tools & Debug Keystore
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "build-tools;36.1.0" "platforms;android-36" || sdkmanager "build-tools;36.1.0"
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -keyalg RSA -genkeypair -alias androiddebugkey \
+              -keypass android -keystore "$HOME/.android/debug.keystore" \
+              -storepass android -dname "CN=Android Debug,O=Android,C=US" \
+              -validity 9999 -deststoretype pkcs12
+          fi
+
+      - name: Configure Godot Editor Settings for Android Export
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat <<EOF > "$HOME/.config/godot/editor_settings-4.8.tres"
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          export/android/android_sdk_path = "${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}"
+          export/android/debug_keystore = "${HOME}/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
       - name: Setup export directory
         run: mkdir -p build/android
 
