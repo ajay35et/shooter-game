@@ -1,0 +1,11 @@
+Model Information:
+* title:	Ducky/ cartoon duck model
+* source:	https://sketchfab.com/3d-models/ducky-cartoon-duck-model-7f4c7676d44d46bb80b6e5c156bf4197
+* author:	howtobasic882 (https://sketchfab.com/howtobasic882)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Ducky/ cartoon duck model" (https://sketchfab.com/3d-models/ducky-cartoon-duck-model-7f4c7676d44d46bb80b6e5c156bf4197) by howtobasic882 (https://sketchfab.com/howtobasic882) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
